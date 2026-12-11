@@ -72,3 +72,7 @@ This project also helped me improve my understanding of reusable functions, inpu
 ## Author
 
 Created as part of my JavaScript learning journey towards becoming a frontend developer.
+
+#Live Demo 
+
+https://aledjan1.github.io/Tip-Calculator/
