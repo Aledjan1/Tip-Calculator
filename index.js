@@ -20,6 +20,7 @@ function selectTip(tipSelect, number) {
   tipTen.classList.remove("active");
   tipFifteen.classList.remove("active");
   tipTwenty.classList.remove("active");
+  tipError.textContent = "";
 
   tipSelect.classList.add("active");
   selectedTip = number;
@@ -50,6 +51,24 @@ function calculateTotalBill(bill, tips) {
 
 function calculatePerPerson(bill, people) {
   return bill / people;
+}
+
+function resetCalculator() {
+  billInput.value = "";
+  peopleInput.value = "";
+  tipFive.classList.remove("active");
+  tipTen.classList.remove("active");
+  tipFifteen.classList.remove("active");
+  tipTwenty.classList.remove("active");
+  selectedTip = 0;
+  tipAmount.textContent = "£0.00";
+  totalBill.textContent = "£0.00";
+  perPerson.textContent = "£0.00";
+  billError.textContent = "";
+  tipError.textContent = "";
+  peopleError.textContent = "";
+  billInput.classList.remove("error");
+  peopleInput.classList.remove("error");
 }
 
 calculateBtn.addEventListener("click", function () {
@@ -92,3 +111,16 @@ calculateBtn.addEventListener("click", function () {
   perPerson.textContent = `£${person.toFixed(2)}`;
 });
 
+resetBtn.addEventListener("click", function () {
+  resetCalculator();
+});
+
+billInput.addEventListener("input", function() {
+    billInput.classList.remove("error");
+    billError.textContent = "";
+});
+
+peopleInput.addEventListener("input", function() {
+    peopleInput.classList.remove("error");
+    peopleError.textContent = "";
+})
